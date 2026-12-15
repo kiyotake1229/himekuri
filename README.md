@@ -31,9 +31,11 @@
 
 - App Store 用スクリーンショット（6場面 × 4サイズ）: `ios-app/screenshots/`。`node tools/make-screenshots.mjs` で作り直せる
 
+- 起動のときに画面が真っ黒になる不具合の修正（2026-12-15。docs #0009）。起動画面の画像が大きすぎたので 2048×2048 に縮め、`npm run icons` の最後でも縮めるようにした。GitHub Actions のビルド確認で、画像の大きさを毎回確かめる
+
 残っていること
 
-1. `ios-app/` で `npm run icons`（アイコン・起動画面の生成）。Xcode のある環境で
+1. `ios-app/` で `npm run icons`（アイコン・起動画面の生成）。Xcode のある環境で。`npm run icons` は最後に起動画面の画像を 2048×2048 に縮める（`npx @capacitor/assets generate` は直接実行しない。docs #0009）
 2. 実機でウィジェットの表示を確認（ホーム画面 小・中・大、ロック画面 長方形・1行・丸）
 
 ---

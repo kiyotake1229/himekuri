@@ -14,7 +14,7 @@ Webアプリ本体（`../index.html`）をネイティブiOSアプリとして�
 | Capacitorプロジェクト | 構築済み（`work.ltv.himekuri` / じぶん日めくり） |
 | Xcodeプロジェクト生成 | 済み（`ios/App/App.xcworkspace`） |
 | Webアプリ同梱 | 済み（`ios/App/App/public/`） |
-| アイコン・起動画面の元画像 | `assets/icon.png` `assets/splash.png` `assets/splash-dark.png`（`npm run icons` で生成する。**未実行**） |
+| アイコン・起動画面の元画像 | `assets/icon.png` `assets/splash.png` `assets/splash-dark.png`（`npm run icons` で生成する。**未実行**）。`npm run icons` は最後に起動画面の画像を 2048×2048 に縮める（大きすぎると起動のときに真っ黒になる。docs #0009） |
 | ネイティブ通知・触覚・ネイティブ保存 | 組み込み済み（`index.html` 側で `NATIVE` 分岐） |
 | ウィジェット拡張（`HimekuriWidget`） | Xcodeプロジェクトに組み込み済み（`ios/App/Widget/`） |
 | App Group（`group.work.ltv.himekuri`） | App と Widget の entitlements に設定済み |
@@ -54,7 +54,7 @@ ios-app/
 ```bash
 npm install        # 依存取得（初回のみ）
 npm run sync       # ../index.html の変更をiOSプロジェクトへ反映（cap sync = copy + pod install）
-npm run icons      # アイコン・起動画面を生成（assets/ から）
+npm run icons      # アイコン・起動画面を生成（assets/ から）。最後に起動画面の画像を 2048px に縮める（docs #0009）
 npm run open       # Xcodeで開く（要Xcode）
 ```
 
