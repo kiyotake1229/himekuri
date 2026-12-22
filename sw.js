@@ -1,7 +1,8 @@
 const CACHE="himekuri-v2";
 const ASSETS=["./","./index.html","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+// 消すのは、このアプリの古い控え（himekuri-〜）だけ。同じ公開先（kiyotake1229.github.io）にあるほかのアプリの控えには触らない
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("himekuri-")&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 // アプリ本体（index.html）は「ネット優先、だめならキャッシュ」。公開した修正がそのまま届くように
 // アイコンなどは「キャッシュ優先」
 self.addEventListener("fetch",e=>{

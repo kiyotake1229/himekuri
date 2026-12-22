@@ -1,8 +1,18 @@
 {
-  "next_no": 10,
-  "total": 9,
-  "generated_at": "2026-12-15T11:20:09.709063",
+  "next_no": 11,
+  "total": 10,
+  "generated_at": "2026-12-23T00:50:18.231434",
   "documents": [
+    {
+      "no": 10,
+      "date": "2026-12-23",
+      "type": "BUG",
+      "category": "PWA",
+      "title": "ほかのアプリの控えを消していた不具合",
+      "filename": "20261223_BUG_0010_PWA_ほかのアプリの控えを消していた不具合.md",
+      "extension": "md",
+      "summary": "「じぶん日めくり」の Service Worker（`sw.js`）は、有効になる時に「今の名前以外の控え（キャッシュ）を全部消す」作りだった。ブラウザの控え（Cache Storage）は、公開先（`https://kiyotake1229.github.io`）ごとに1つで、フォルダ（`/himekuri/`）ごとには分かれない。そのため、じぶん日めくりを初めて開いた時と、じぶん日めくりの版が"
+    },
     {
       "no": 9,
       "date": "2026-12-15",

@@ -45,6 +45,7 @@
 開発の記録は `docs/` で管理している。命名規則・連番のルールは [docs/README.md](docs/README.md)。
 
 - 現状の仕様と構成（最初の1本）: [docs/20261027_DOC_0001_ALL_現状の仕様と構成.md](docs/20261027_DOC_0001_ALL_現状の仕様と構成.md)
+- ほかのアプリの控えを消していた不具合の修正（#0010。`sw.js`）: [docs/20261223_BUG_0010_PWA_ほかのアプリの控えを消していた不具合.md](docs/20261223_BUG_0010_PWA_ほかのアプリの控えを消していた不具合.md)
 - 機能追加・バグ修正・改善をしたら、1件ごとに文書を足して `bash docs/manager/generate_docs_json.sh` を実行する（一覧: `docs/manager/docs.json`）
 
 ---
